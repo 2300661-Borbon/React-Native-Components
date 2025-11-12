@@ -1,0 +1,84 @@
+import React from 'react';
+import { StyleSheet, Button, View, Text, Alert } from 'react-native';
+
+const Separator = () => <View style={styles.separator} />;
+
+const ButtonDot = () => (
+  <View style={styles.container}>
+    <View>
+      <Text style={styles.text}>
+        The title and onPress handler are required. It is recommended to set
+        accessibilityLabel to help make your app usable by everyone.
+      </Text>
+      <Button
+        title="Press me"
+        onPress={() => Alert.alert('Simple Button pressed')}
+      />
+    </View>
+
+    <Separator />
+
+    <View>
+      <Text style={styles.text}>
+        Adjust the color in a way that looks standard on each platform.
+      </Text>
+      <Button
+        title="Press me"
+        color="#f194ff"
+        onPress={() => Alert.alert('Button with adjusted color pressed')}
+      />
+    </View>
+
+    <Separator />
+
+    <View>
+      <Text style={styles.text}>All interaction for the component are disabled.</Text>
+      <Button
+        title="Press me"
+        disabled
+        onPress={() => Alert.alert('Cannot press this one')}
+      />
+    </View>
+
+    <Separator />
+
+    <View>
+      <Text style={styles.text}>
+        This layout strategy lets the title define the width of the button.
+      </Text>
+      <View style={styles.fixToText}>
+        <Button
+          title="Left button"
+          onPress={() => Alert.alert('Left button pressed')}
+        />
+        <Button
+          title="Right button"
+          onPress={() => Alert.alert('Right button pressed')}
+        />
+      </View>
+    </View>
+  </View>
+);
+
+const styles = StyleSheet.create({
+  container: {
+    justifyContent: 'center',
+    marginHorizontal: 16,
+  },
+  text: {
+    textAlign: 'center',
+    marginVertical: 8,
+    fontSize: 16,
+  },
+  fixToText: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  separator: {
+    marginVertical: 8,
+    borderBottomColor: '#737373',
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+});
+
+export default ButtonDot;
